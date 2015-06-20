@@ -11,6 +11,5 @@ This will currently build binaries for the following OS/architectures:
 
 - **linux/amd64**
 - **linux/386**
+- **linux/arm**
 - **darwin/amd64**
-
-NOTE: **linux/arm** support: [hopefully coming soon](https://github.com/influxdb/telegraf/pull/14), but very easily added on your own.
