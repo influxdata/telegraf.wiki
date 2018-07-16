@@ -1,1 +1,2 @@
-Welcome to the telegraf wiki!
+- [[Developers]]
+- [[Maintainers]]
