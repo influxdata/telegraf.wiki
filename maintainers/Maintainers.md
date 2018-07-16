@@ -1,6 +1,6 @@
 ## Contents
 
-- [Labels](Labels.md)
-- [Pull-Requests](Pull-Requests.md)
-- [Changelog](Changelog.md)
-- [Releases](Releases.md)
+- [[Labels]]
+- [[Pull-Requests]]
+- [[Changelog]]
+- [[Releases]]
