@@ -1,4 +1,4 @@
 ## Contents
 
 - [[Review]]
-- [[Sample-Config]]
+- [[SampleConfig]]
