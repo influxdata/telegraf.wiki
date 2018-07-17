@@ -1,17 +1,34 @@
-Review cannot be exhaustively documented, but there are several things that
+Expect several rounds of back and forth on reviews, non-trivial changes are
+rarely accepted on the first pass.
+
+While review cannot be exhaustively documented, there are several things that
 should always be double checked.
 
 All pull requests should follow the style and best practices in the
 [CONTRIBUTING.md](https://github.com/influxdata/telegraf/blob/master/CONTRIBUTING.md)
 document.
 
-Verify that proper unit tests are created.  New plugins must always contain
+## Testing
+
+Sufficient unit tests must be created.  New plugins must always contain
 some unit tests.  Bug fixes and enhancements should include new tests, but
 they can be allowed if the reviewer thinks it would not be worth the effort.
 
+[Table Driven Tests](https://github.com/golang/go/wiki/TableDrivenTests) are
+encouraged to reduce boiler plate in unit tests.
+
+The [stretchr/testify](https://github.com/stretchr/testify) library should be
+used for assertions within the tests when possible.
+
+Primarily use the require package to avoid cascading errors:
+```go
+assert.Equal(t, lhs, rhs) # avoid
+require.Equal(t, lhs, rhs) # good
+```
+
 ## Configuration
 
-The config file is our primary interface and should be carefully scrutinized.
+The config file is the primary interface and should be carefully scrutinized.
 
 Ensure the [[SampleConfig]] and
 [README](https://github.com/influxdata/telegraf/blob/master/plugins/inputs/EXAMPLE_README.md)
@@ -32,7 +49,7 @@ Metrics use `snake_case` naming style.
 ### Enumerations
 
 Generally enumeration data should be encoded as a tag.  In some cases it may
-be desirable to also include the data as a integer field:
+be desirable to also include the data as an integer field:
 ```
 net_response,result=success result_code=0i
 ```
