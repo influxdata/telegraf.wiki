@@ -104,3 +104,5 @@ git commit -am "telegraf 1.8.0"
 ```
 
 Official company post to RSS/community.
+
+Update documentation on docs.influxdata.com
