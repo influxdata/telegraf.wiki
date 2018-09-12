@@ -19,17 +19,6 @@ Update next version strings on master:
 +next_version = '1.9.0'
 ```
 
-Also update the master changelog:
-```diff
---- a/CHANGELOG.md
-+++ b/CHANGELOG.md
-@@ -1,3 +1,5 @@
-+## v1.9 [unreleased]
-+
-+## v1.8 [2018-07-03]
--## v1.8 [unreleased]
-```
-
 ## Release Candidate
 
 Release candidates are created only for new minor releases (ex: 1.8.0).   Tags
