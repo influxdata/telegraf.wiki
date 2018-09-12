@@ -8,6 +8,7 @@ telegraf config > etc/telegraf.conf
 Create the new release branch:
 ```sh
 git checkout -b release-1.8
+git push origin release-1.8
 ```
 
 Update next version strings on master:
