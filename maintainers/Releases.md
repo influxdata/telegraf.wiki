@@ -8,7 +8,6 @@ telegraf config > etc/telegraf.conf
 Create the new release branch:
 ```sh
 git checkout -b release-1.8
-git push origin release-1.8
 ```
 
 Update next version strings on master:
@@ -20,6 +19,10 @@ Update next version strings on master:
 +next_version = '1.9.0'
 ```
 
+Push the changes:
+```sh
+git push origin release-1.8 master
+```
 ## Release Candidate
 
 Release candidates are created only for new minor releases (ex: 1.8.0).   Tags
