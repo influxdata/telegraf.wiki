@@ -12,11 +12,6 @@ git checkout -b release-1.8
 
 Update next version strings on master:
 ```diff
---- a/cmd/telegraf/telegraf.go
-+++ b/cmd/telegraf/telegraf.go
-@@ -61 +61 @@ var (
--       nextVersion = "1.8.0"
-+       nextVersion = "1.9.0"
 --- a/scripts/build.py
 +++ b/scripts/build.py
 @@ -98 +98 @@ supported_packages = {
