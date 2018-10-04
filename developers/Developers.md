@@ -1,4 +1,5 @@
 ## Contents
 
+- [[Profiling]]
 - [[Review]]
 - [[SampleConfig]]
