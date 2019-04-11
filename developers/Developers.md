@@ -4,3 +4,4 @@
 - [[Review]]
 - [[SampleConfig]]
 - [[CodeStyle]]
+- [[Deprecation]]
