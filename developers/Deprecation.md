@@ -65,7 +65,7 @@ tag, or measurement then mention it.
 ```markdown
 - system
   - fields:
-    - uptime_format (string, deprecated in 1.10: use `update` field)
+    - uptime_format (string, deprecated in 1.10: use `uptime` field)
 ```
 
 Add filtering to the sample config, leave it commented out.
