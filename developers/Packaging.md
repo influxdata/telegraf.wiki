@@ -21,6 +21,7 @@ go get -d github.com/influxdata/telegraf
 cd /go/src/github.com/influxdata/telegraf
 
 # Use tag of Telegraf version you would like to build
+git checkout release-1.10
 git reset --hard 1.10.2
 make deps
 
