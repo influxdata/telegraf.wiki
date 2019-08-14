@@ -25,6 +25,13 @@ git checkout release-1.10
 git reset --hard 1.10.2
 make deps
 
+# This builds _all_ platforms and architectures; will take a long time
+./scripts/build.py --release --package
+```
+
+If you would like to only build a subset of the packages run this:
+
+```
 # Use the platform and arch arguments to skip unwanted packages:
 ./scripts/build.py --release --package --platform=linux --arch=amd64
 ```
