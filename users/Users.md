@@ -1,3 +1,7 @@
+## Using Telegraf
+
+- [[MetricBuffer]]
+
 ## Tips
 
 - [[Traceroute]]
