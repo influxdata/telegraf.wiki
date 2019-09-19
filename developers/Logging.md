@@ -1,7 +1,8 @@
 ## Plugin Logging
 
 You can access the Logger for a plugin by defining a field named `Log`.  This
-`Logger` is configured with the plugin name and alias.
+`Logger` is configured internally with the plugin name and alias so they do not
+need to be specified for each log call.
 
 ```go
 type MyPlugin struct {
