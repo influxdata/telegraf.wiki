@@ -45,7 +45,7 @@ different from the default, show both:
 ```toml
   ## Static routing key.  Used when no routing_tag is set or as a fallback
   ## when the tag specified in routing tag is not found.
-  ##   ex: routing_key = "telegraf"
+  ##   example: routing_key = "telegraf"
   # routing_key = ""
 ```
 
