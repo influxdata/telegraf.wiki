@@ -56,7 +56,7 @@ normal on some systems.
 ## Log Level
 
 The log level is indicated by a single character at the start of the log
-message.
+message.  Adding this prefix is not required when using the Plugin Logger.
 - `D!` Debug
 - `I!` Info
 - `W!` Warning
