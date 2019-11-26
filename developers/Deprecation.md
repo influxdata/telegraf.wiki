@@ -57,6 +57,16 @@ type AMQPConsumer struct {
 }
 ```
 
+Finally, use the plugin's `Init() error` method to display a log message at warn level.  The message should include the offending configuration option and any suggested replacement:
+```go
+func (a *AMQPConsumer) Init() error {
+	if p.URL != "" {
+		p.Log.Warnf("Use of deprecated configuration: 'url'; please use the 'brokers' option")
+	}
+	return nil
+}
+```
+
 ## Deprecate metrics
 
 In the README document the metric as deprecated.  If there is a replacement field,
