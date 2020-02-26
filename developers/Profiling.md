@@ -27,7 +27,7 @@ curl 'http://localhost:6060/debug/pprof/heap' > mem.prof
 
 Analyze:
 ```
-$ go tool pprof trace.bin
+$ go tool pprof mem.prof
 (pprof) top5
 ```
 
