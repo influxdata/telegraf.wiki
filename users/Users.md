@@ -1,11 +1,11 @@
 ## Using Telegraf
 
 - [[MetricBuffer]]
-- [[Traefik]]
 
 ## Tips
 
 - [[Traceroute]]
+- [[Traefik]]
 
 Have a tip to share?  Post it to the InfluxData [community][] and open a [new issue][] on the Telegraf repository, and we will update this page.
 
