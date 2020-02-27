@@ -1,6 +1,7 @@
 ## Using Telegraf
 
 - [[MetricBuffer]]
+- [[Traefik]]
 
 ## Tips
 
