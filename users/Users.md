@@ -4,6 +4,7 @@
 
 ## Tips
 
+- [[Speedtest]]
 - [[Traceroute]]
 - [[Traefik]]
 
