@@ -2,37 +2,38 @@
 
 On master, update `etc/telegraf.conf` and commit:
 ```sh
-telegraf config > etc/telegraf.conf
+./telegraf config > etc/telegraf.conf
 ```
 
 Create the new release branch:
 ```sh
-git checkout -b release-1.8
+git checkout -b release-1.15
 ```
 
 Update next version strings on master:
 ```diff
---- a/scripts/build.py
-+++ b/scripts/build.py
-@@ -98 +98 @@ supported_packages = {
--next_version = '1.8.0'
-+next_version = '1.9.0'
+--- a/Makefile
++++ b/Makefile
+-next_version := 1.15.0
++next_version := 1.16.0
 ```
 
 Push the changes:
 ```sh
-git push origin release-1.8 master
+git push origin release-1.15 master
 ```
+
 ## Release Candidate
 
-Release candidates are created only for new minor releases (ex: 1.8.0).   Tags
+Release candidates are created only for new minor releases (ex: 1.15.0).   Tags
 are created but some of the other tasks, such as adding a changelog entry are
 skipped.  Packages are added to the github release page and and posted to
 community but are not linked on the webpage, repos, or docker hub.
 ```sh
-git checkout release-1.8
-git commit --allow-empty -m "Telegraf 1.8.0-rc1"
-git tag -s 1.8.0-rc1 -m "Telegraf 1.8.0-rc1"
+git checkout release-1.15
+git commit --allow-empty -m "Telegraf 1.15.0-rc1"
+git tag -s v1.15.0-rc1 -m "Telegraf 1.15.0-rc1"
+git push origin release-1.15 v1.15.0-rc1
 ```
 
 ## Release
