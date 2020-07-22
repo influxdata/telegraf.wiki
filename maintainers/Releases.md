@@ -70,7 +70,7 @@ Telegraf v1.8.0 (git: release-1.8 aaaaaaaa)
 When you push a branch with a tag to Github, CircleCI will be triggered to
 build the packages.
 ```sh
-git push origin master release-1.8 1.8.0
+git push origin master release-1.8 v1.8.0
 ```
 
 Set the release notes on Github.
