@@ -56,7 +56,7 @@ Tag the release:
 git checkout release-1.8
 # This just improves the `git show 1.8.0` output
 git commit --allow-empty -m "Telegraf 1.8.0"
-git tag -s 1.8.0 -m "Telegraf 1.8.0"
+git tag -s v1.8.0 -m "Telegraf 1.8.0"
 ```
 
 Check that the version was set correctly, the tag can always be altered if a
