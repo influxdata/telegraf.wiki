@@ -14,7 +14,7 @@ Before heading down this road, know that there are other options today. The exec
 
 1. build a plugin [using this](https://github.com/danielnelson/telegraf-plugins) as an example
 1. build the plugin with a command like `go build -o my_plugin.so -buildmode=plugin .` (this outputs your plugin as a .so file)
-1. checkout and build Telegraf from source so you have the exact same build and reduce the chance of conflicts `go build -o Telegraf -tags goplugin cmd/telegraf/telegraf.go`. This is necessary because Telegraf is not built with `-tags goplugin` by default.
+1. checkout and build Telegraf from source so you have the exact same build and reduce the chance of conflicts `go build -tags goplugin ./cmd/telegraf`. This is necessary because Telegraf is not built with `-tags goplugin` by default.
 1. add your plugin to your telegraf.conf as per usual
 1. run Telegraf with your config and point to the directory where you keep your .so plugin files. eg `telegraf --config telegraf.conf --plugin-directory /telegraf-plugins/`
 1. You may need to set `CGO_ENABLED=1` env variable before building depending on target architecture and plugin dependencies, but you can try without it, first.
