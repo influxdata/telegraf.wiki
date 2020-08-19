@@ -16,6 +16,7 @@ example collects a 10 second trace and runs for 10 seconds:
 ```
 curl 'http://localhost:6060/debug/pprof/trace?seconds=10' > trace.bin
 telegraf --version > version.txt
+go env GOOS GOARCH >> version.txt
 ```
 
 The `trace.bin` and `version.txt` files can be sent in for analysis or, if desired, you can
@@ -29,6 +30,7 @@ Collect a heap memory profile:
 ```
 curl 'http://localhost:6060/debug/pprof/heap' > mem.prof
 telegraf --version > version.txt
+go env GOOS GOARCH >> version.txt
 ```
 
 Analyze:
@@ -42,6 +44,7 @@ Collect a 30s CPU profile:
 ```
 curl 'http://localhost:6060/debug/pprof/profile' > cpu.prof
 telegraf --version > version.txt
+go env GOOS GOARCH >> version.txt
 ```
 
 Analyze:
