@@ -27,8 +27,8 @@ git push origin release-1.15 master
 
 Release candidates are created only for new minor releases (ex: 1.15.0).   Tags
 are created but some of the other tasks, such as adding a changelog entry are
-skipped.  Packages are added to the github release page and and posted to
-community but are not linked on the webpage, repos, or docker hub.
+skipped.  Packages are added to the github release page and posted to
+community but are not posted to package repos or docker hub.
 ```sh
 git checkout release-1.15
 git commit --allow-empty -m "Telegraf 1.15.0-rc1"
