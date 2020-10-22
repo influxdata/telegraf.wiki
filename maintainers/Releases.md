@@ -10,17 +10,15 @@ Create the new release branch:
 git checkout -b release-1.15
 ```
 
-Update next version strings on master:
-```diff
---- a/Makefile
-+++ b/Makefile
--next_version := 1.15.0
-+next_version := 1.16.0
-```
-
 Push the changes:
 ```sh
 git push origin release-1.15 master
+```
+
+Update next version strings on master:
+```sh
+git checkout master
+echo 1.16.0 > build_version.txt
 ```
 
 ## Release Candidate
