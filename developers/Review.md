@@ -8,6 +8,36 @@ All pull requests should follow the style and best practices in the
 [CONTRIBUTING.md](https://github.com/influxdata/telegraf/blob/master/CONTRIBUTING.md)
 document.
 
+## Reviewing Plugin Code
+
+- Avoid variables scoped to the package. Everything should be scoped to the plugin struct, since multiple instances of the same plugin are allowed and package-level variables will cause race conditions.
+- SampleConfig must match the readme, but not include the plugin name.
+- structs should include toml tags for fields that are expected to be editable from the config. eg `toml:"command"` (snake_case)
+- plugins that want to log should declare the Telegraf logger, not use the log package. eg: 
+```Go
+  Log telegraf.Logger `toml:"-"`
+```
+(in tests, you can do `myPlugin.Log = testutil.Logger{}`)
+- Initialization and config checking should be done on the `Init() error` function, not in the Connect, Gather, or Start functions.
+- plugins should avoid synchronization code if they are not starting goroutines. Plugin functions are never called in parallel. 
+- avoid goroutines when you don't need them and removing them would simplify the code
+- errors should almost always be checked.
+- avoid boolean fields when a string or enumerated type would be better for future extension. Lots of boolean fields also make the code difficult to maintain.
+- use config.Duration instead of internal.Duration
+- compose tls.ClientConfig as opposed to specifying all the TLS fields manually
+- http.Client should be declared once on `Init() error` and reused, (or better yet, on the package if there's no client-specific configuration). http.Client has built-in concurrency protection and reuses connections transparently when possible.
+- avoid doing network calls in loops where possible, as this has a large performance cost. This isn't always possible to avoid.
+- when processing batches of records with multiple network requests (some outputs that need to partition writes do this), return an error when you want the whole batch to be retried, log the error when you want the batch to continue without the record
+- consider using the StreamingProcessor interface instead of the (legacy) Processor interface
+- avoid network calls in processors when at all possible. If it's necessary, it's possible, but complicated (see processor.reversedns).
+- avoid dependencies when:
+  - they require cgo
+  - they pull in massive projects instead of small libraries
+  - they could be replaced by a simple http call
+  - they seem unnecessary, superfluous, or gratuitous
+- consider adding build flags if plugins have OS-specific considerations
+- use the right logger log levels so that Telegraf is normally quiet eg `plugin.Log.Debugf()` only shows up when running Telegraf with `--debug`
+
 ## Testing
 
 Sufficient unit tests must be created.  New plugins must always contain
@@ -18,7 +48,8 @@ they can be allowed if the reviewer thinks it would not be worth the effort.
 encouraged to reduce boiler plate in unit tests.
 
 The [stretchr/testify](https://github.com/stretchr/testify) library should be
-used for assertions within the tests when possible.
+used for assertions within the tests when possible, with preference towards
+github.com/stretchr/testify/require.
 
 Primarily use the require package to avoid cascading errors:
 ```go
@@ -34,6 +65,16 @@ Ensure the [[SampleConfig]] and
 [README](https://github.com/influxdata/telegraf/blob/master/plugins/inputs/EXAMPLE_README.md)
 match with the current standards.
 
+READMEs should:
+- be spaces, not tabs
+- be indented consistently, matching other READMEs
+- have two `#` for comments
+- have one `#` for defaults, which should always match the default value of the plugin
+- include all appropriate types as a list for enumerable field types
+- include a useful example, avoiding "example", "test", etc.
+- include tips for any common problems
+- include example output from the plugin, if input/processor/aggregator/parser/serializer
+
 ## Metric Schema
 
 Telegraf metrics are heavily based on InfluxDB points, but have some
@@ -41,7 +82,7 @@ extensions to support other outputs and metadata.
 
 New metrics must follow the recommended
 [schema design](https://docs.influxdata.com/influxdb/latest/concepts/schema_and_data_layout/).
-Each metric should be evaluated for series cardinality, proper use of tags vs
+Each metric should be evaluated for _series cardinality_, proper use of tags vs
 fields, and should use existing patterns for encoding metrics.
 
 Metrics use `snake_case` naming style.
