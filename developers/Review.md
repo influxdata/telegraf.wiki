@@ -35,7 +35,7 @@ document.
   - they pull in massive projects instead of small libraries
   - they could be replaced by a simple http call
   - they seem unnecessary, superfluous, or gratuitous
-- consider adding build flags if plugins have OS-specific considerations
+- consider adding build tags if plugins have OS-specific considerations
 - use the right logger log levels so that Telegraf is normally quiet eg `plugin.Log.Debugf()` only shows up when running Telegraf with `--debug`
 
 ## Testing
