@@ -38,6 +38,14 @@ document.
 - consider adding build tags if plugins have OS-specific considerations
 - use the right logger log levels so that Telegraf is normally quiet eg `plugin.Log.Debugf()` only shows up when running Telegraf with `--debug`
 - consistent field types: dynamically setting the type of a field should be strongly avoided as it causes problems that are difficult to solve later, made worse by having to worry about backwards compatibility in future changes. For example, if an numeric value comes from a string field and it is not clear if the field can sometimes be a float, the author should pick either a float or an int, and parse that field consistently every time. Better to sometimes truncate a float, or to always store ints as floats, rather than changing the field type, which causes downstream problems with output databases. 
+- backwards compatibility: We work hard not to break existing configurations during new changes. Upgrading Telegraf should be a seamless transition. Possible tools to make this transition smooth are: 
+  - enumerable type fields that allow you to customize behavior (avoid boolean feature flags)
+  - version fields that can be used to opt in to newer changed behavior without breaking old (see inputs.mysql for example)
+  - a new version of the plugin if it has changed significantly (eg outputs.influxdb and outputs.influxdb_v2)
+  - Logger and README deprecation warnings
+  - changing the default value of a field can be okay, but will affect users who have not specified the field and should be approached cautiously.
+  - The general rule here is "don't surprise me": users should not be caught off-guard by unexpected or breaking changes.
+
 
 ## Testing
 
