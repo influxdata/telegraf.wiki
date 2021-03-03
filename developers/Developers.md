@@ -7,3 +7,4 @@
 - [[Profiling]]
 - [[Review]]
 - [[SampleConfig]]
+- [[MetricFormatChanges]]
