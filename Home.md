@@ -1,3 +1,3 @@
 - [[Users]]
-- [[Developers]]
-- [[Maintainers]]
+- [Developers](https://github.com/influxdata/telegraf/tree/master/docs/developers)
+- [Maintainers](https://github.com/influxdata/telegraf/tree/master/docs/maintainers)
