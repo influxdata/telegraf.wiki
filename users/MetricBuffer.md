@@ -39,11 +39,11 @@ The amount of memory depends heavily on the contents of the metrics.  However,
 here are some memory estimates using Telegraf 1.12.0 with a single output:
 
 metric_buffer_limit | RSS memory
---- | ---
+------------------- | ----------:
 10,000              |     84M
 100,000             |    287M
-1,000,000           |  2,348G
-10,000,000          | 14,060G
+1,000,000           |  2.348G
+10,000,000          | 14.060G
 
 The best way to measure the actual memory use for your workload is by having
 Telegraf write to a file output as well as the usual output.  Once you have
